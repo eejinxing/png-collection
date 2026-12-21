@@ -13,11 +13,11 @@ GitHub Pages usually makes the app shell publicly accessible, not privately acce
 ## Usage
 
 - Add photo → select from photo library or take a photo → enter Account name → save.
-- Photos show the account name in the top-left corner. The Add tile follows saved photos.
-- Switch between grid and larger list layout. Pinch gestures over the gallery also attempt to switch layouts on touch screens; the two layout buttons are the reliable fallback.
-- Tap a photo to edit its name, change its image, or delete it.
+- Photos show the account name below the image. The Add tile follows saved photos.
+- Switch between Grid, Large and XL layouts with the three controls. In the gallery, pinch outward for larger tiles or inward for smaller ones.
+- Tap a photo to open the full-screen viewer. Use its zoom and navigation controls, or tap Edit to rename, replace or delete the photo.
 - Search by account name.
-- Use the three-dot menu to export/import a JSON backup, including photo data. Keep backup files private. Local browser storage can be cleared or become unavailable; backups are important.
+- In the three-dot menu, choose Export all → Save backup file to keep one JSON file with all photos and account names. On iPhone, choose Save to Files in the share sheet if available, or look in Files → Downloads. Use Import backup to restore editable photos. Existing items with the same ID are kept, not overwritten. Keep this file private and do not commit it to GitHub.
 
 ## Offline
 

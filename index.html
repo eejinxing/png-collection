@@ -13,25 +13,64 @@
 @media(max-width:850px){.app{padding:25px 25px calc(30px + env(safe-area-inset-bottom))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topbar{margin-bottom:32px}}
 @media(max-width:580px){.app{padding:calc(20px + env(safe-area-inset-top)) 17px calc(25px + env(safe-area-inset-bottom))}.brand{font-size:21px}.topbar{margin-bottom:35px}.storage{font-size:12px}.top-actions{gap:8px}.icon-btn{width:39px;height:39px}.heading h1{font-size:35px}.heading p{font-size:14px}.segmented button{min-width:39px;padding:9px 10px}.heading{gap:8px;margin-bottom:18px}.toolbar{margin-bottom:18px}.search{padding:11px 13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card,.add-card{border-radius:19px}.tag{left:9px;top:9px;font-size:14px;padding:7px 9px;max-width:calc(100% - 18px)}.grid.list{grid-template-columns:1fr;gap:12px}.grid.list .card,.grid.list .add-card{aspect-ratio:2.25}.grid.list .row-meta{padding:16px}.grid.list .row-meta strong{font-size:18px}.sheet{padding:20px;border-radius:24px;max-height:calc(100dvh - 22px - env(safe-area-inset-bottom))}.modal{padding:11px;align-items:end}.detail-sheet .editor-content{gap:12px;grid-template-columns:1fr 1fr}.detail-sheet .preview-photo{aspect-ratio:3/4;min-height:140px}.detail-sheet .editor-fields{padding-top:3px}.detail-sheet .photo-actions{grid-template-columns:1fr;gap:6px}.detail-sheet .photo-actions button{min-height:38px;font-size:13px;padding:8px 3px}.detail-sheet .text-input{font-size:16px;padding:11px 9px}.detail-sheet .subtext{font-size:12px}.sheet h2{font-size:23px}.privacy-label{margin-top:24px}.small-btn{padding:0 9px;font-size:14px}.plus{width:46px;height:46px;font-size:35px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Keep names outside photos, and give each gallery size a genuinely larger image. */
+.segmented button{min-width:38px;padding:8px 10px}
+.zoom-icon{display:inline-grid;place-items:center;width:16px;height:16px;border:2px solid currentColor;border-radius:4px;vertical-align:middle;font-size:13px;line-height:1}
+.grid .card{aspect-ratio:auto;display:flex;flex-direction:column;background:var(--surface);min-width:0}
+.card .photo-wrap{aspect-ratio:1;height:auto;background:#e7e8ec}
+.card .row-meta,.grid.list .card .row-meta{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;gap:4px;padding:11px 13px}
+.card .row-meta strong,.grid.list .card .row-meta strong{font-size:16px;line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}
+.grid.list .card{flex-direction:row;aspect-ratio:auto;min-height:0}
+.grid.list .card .photo-wrap{width:63%;flex:0 0 63%;aspect-ratio:1.4}
+.grid.list .card .row-meta{padding:10px}
+.grid.focus{grid-template-columns:minmax(0,1fr);max-width:680px;margin-inline:auto;gap:18px}
+.grid.focus .photo-wrap{aspect-ratio:4/3}
+.grid.focus .photo{object-fit:contain}
+.grid.focus .add-card{aspect-ratio:auto;min-height:125px}
+.grid.focus .row-meta{padding:14px 16px}
+.grid.focus .row-meta strong{font-size:18px}
+.photo-viewer{position:fixed;inset:0;z-index:30;background:#14151a;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.photo-viewer[hidden]{display:none}
+.viewer-head,.viewer-foot{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.viewer-head{border-bottom:1px solid #fff2}
+.viewer-head h2{min-width:0;flex:1;font-size:17px;overflow-wrap:anywhere;margin:0}
+.viewer-head button,.viewer-foot button{border:1px solid #fff3;border-radius:11px;background:#fff1;color:inherit;min-width:44px;min-height:44px;padding:5px 12px;font-weight:650;white-space:nowrap}
+.viewer-head button:hover,.viewer-foot button:hover{background:#fff2}
+.viewer-head button:first-child{font-size:24px}
+.viewer-stage{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain}
+.viewer-canvas{width:100%;height:100%;display:grid;place-items:center}
+.viewer-image{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.viewer-stage.zoomed .viewer-canvas{width:200%;height:200%}
+.viewer-foot{border-top:1px solid #fff2;justify-content:space-between}
+.viewer-actions{display:flex;align-items:center;gap:8px}
+.viewer-position{font-size:13px;color:#cdced5;white-space:nowrap}
+@media(max-width:580px){.heading{align-items:end}.grid.focus{gap:13px}.viewer-head,.viewer-foot{padding-inline:10px}.card .row-meta,.grid.list .card .row-meta{padding:10px}.viewer-head h2{font-size:15px}}
+@media(max-width:350px){.heading{align-items:flex-start;flex-direction:column}.viewer-head{gap:7px}}
 </style>
 </head>
 <body>
 <main class="app">
   <header class="topbar"><div class="brand"><span class="brand-icon" aria-hidden="true"><span></span></span>PNG</div><div class="top-actions"><span class="storage" id="storageStatus">On this device</span><button class="icon-btn" id="backupBtn" title="Backup and restore" aria-label="Backup and restore">⋯</button></div></header>
-  <section class="heading"><div><h1>My collection</h1><p id="countLabel">0 photos</p></div><div class="segmented" aria-label="Collection layout"><button id="gridBtn" class="active" type="button" aria-label="Grid view" aria-pressed="true"><span class="grid-icon"><i></i><i></i><i></i><i></i></span></button><button id="listBtn" type="button" aria-label="Large list view" aria-pressed="false"><span class="list-icon"><i></i><i></i><i></i></span></button></div></section>
+  <section class="heading"><div><h1>My collection</h1><p id="countLabel">0 photos</p></div><div class="segmented" aria-label="Collection layout"><button id="gridBtn" class="active" type="button" aria-label="Grid view" aria-pressed="true"><span class="grid-icon"><i></i><i></i><i></i><i></i></span></button><button id="listBtn" type="button" aria-label="Large list view" aria-pressed="false"><span class="list-icon" aria-hidden="true"><i></i><i></i><i></i></span></button><button id="focusBtn" type="button" aria-label="Extra-large gallery view" aria-pressed="false"><span class="zoom-icon" aria-hidden="true">+</span></button></div></section>
   <div class="toolbar"><label class="search"><span aria-hidden="true"></span><input type="search" placeholder="Search account name" aria-label="Search account name" id="searchInput" autocomplete="off"></label></div>
   <section id="gallery" class="grid" aria-label="Photo collection"></section>
   <p class="empty-hint" id="emptyHint">Tap + to add your first photo.</p>
   <p class="privacy-label">Photos stay on this device.</p>
 </main>
+<div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-labelledby="viewerName" hidden>
+  <header class="viewer-head"><button id="closeViewer" type="button" aria-label="Back to collection">‹</button><h2 id="viewerName"></h2><button id="editFromViewer" type="button">Edit</button></header>
+  <div class="viewer-stage" id="viewerStage"><div class="viewer-canvas"><img id="viewerImage" class="viewer-image" alt="" draggable="false"></div></div>
+  <footer class="viewer-foot"><span id="viewerPosition" class="viewer-position" aria-live="polite"></span><div class="viewer-actions"><button id="previousPhoto" type="button" aria-label="Previous photo">‹</button><button id="zoomPhoto" type="button" aria-pressed="false">Zoom in</button><button id="nextPhoto" type="button" aria-label="Next photo">›</button></div></footer>
+</div>
 <div class="modal" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="editorTitle" hidden>
  <form class="sheet" id="editorForm"><header class="sheet-head"><h2 id="editorTitle">Add photo</h2><button type="button" class="close" id="closeEditor" aria-label="Close">×</button></header>
-  <div class="editor-content"><div><div class="preview-photo"><div class="placeholder" id="placeholder"><span class="plus">+</span><span>Select a photo</span></div><img id="preview" alt="Selected photo" hidden><span class="tag" id="previewTag" hidden></span></div><div class="photo-actions"><button type="button" id="pickBtn">Photo library</button><button type="button" id="cameraBtn">Take photo</button></div></div><div class="editor-fields"><label class="field" for="nameInput">Account name</label><input class="text-input" type="text" id="nameInput" maxlength="100" placeholder="Enter a name" autocomplete="off" required><p class="subtext">The name appears on the photo's top left.</p><p class="error" id="editorError" hidden></p></div></div>
+  <div class="editor-content"><div><div class="preview-photo"><div class="placeholder" id="placeholder"><span class="plus">+</span><span>Select a photo</span></div><img id="preview" alt="Selected photo" hidden></div><div class="photo-actions"><button type="button" id="pickBtn">Photo library</button><button type="button" id="cameraBtn">Take photo</button></div></div><div class="editor-fields"><label class="field" for="nameInput">Account name</label><input class="text-input" type="text" id="nameInput" maxlength="100" placeholder="Enter a name" autocomplete="off" required><p class="subtext">The name appears beside or below your photo.</p><p class="error" id="editorError" hidden></p></div></div>
   <div class="sheet-foot"><button class="primary" id="saveBtn" type="submit" disabled>Add to collection</button><button class="danger" type="button" id="deleteBtn" hidden>Delete photo</button></div>
  </form>
 </div>
 <input type="file" id="photoPicker" accept="image/*" hidden><input type="file" id="cameraPicker" accept="image/*" capture="environment" hidden><input type="file" id="backupPicker" accept=".json,application/json" hidden>
-<div class="modal" id="backupModal" role="dialog" aria-modal="true" aria-labelledby="backupTitle" hidden><div class="sheet"><header class="sheet-head"><h2 id="backupTitle">Your data</h2><button type="button" class="close" id="closeBackup" aria-label="Close">×</button></header><div class="backup-buttons"><button id="exportBtn">Export backup<small>Save your collection as a file, including photos.</small></button><button id="importBtn">Import backup<small>Merge a previously exported collection.</small></button></div><p class="note">Your photos and account names never need to be sent to a server. Keep a backup somewhere private in case browser data is deleted.</p></div></div>
+<div class="modal" id="backupModal" role="dialog" aria-modal="true" aria-labelledby="backupTitle" hidden><div class="sheet"><header class="sheet-head"><h2 id="backupTitle">Your data</h2><button type="button" class="close" id="closeBackup" aria-label="Close">×</button></header><div class="backup-buttons"><button id="exportBtn">Export all<small>Package all photos and account names into one file.</small></button><button id="saveBackupBtn" hidden>Save backup file<small>On iPhone, choose Save to Files.</small></button><button id="importBtn">Import backup<small>Add photos without overwriting your current collection.</small></button></div><p id="backupStatus" class="subtext" role="status"></p><p class="note">Your photos and account names never need to be sent to a server. Keep a backup somewhere private in case browser data is deleted.</p></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
@@ -48,14 +87,33 @@ function allRecords(){return new Promise((resolve,reject)=>{const req=db.transac
 async function saveRecord(record){if(db)await transact('readwrite',s=>s.put(record));const idx=records.findIndex(r=>r.id===record.id);if(idx<0)records.push(record);else records[idx]=record;render()}
 async function removeRecord(id){if(db)await transact('readwrite',s=>s.delete(id));records=records.filter(r=>r.id!==id);render()}
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
-function setView(v){view=v==='list'?'list':'grid';gallery.className='grid'+(view==='list'?' list':'');for(const x of ['grid','list']){$(x+'Btn').classList.toggle('active',view===x);$(x+'Btn').setAttribute('aria-pressed',String(view===x))}writePref(view)}
+const layouts=['grid','list','focus'];
+function setView(v){view=layouts.includes(v)?v:'grid';gallery.className='grid'+(view==='grid'?'':' '+view);for(const x of layouts){$(x+'Btn').classList.toggle('active',view===x);$(x+'Btn').setAttribute('aria-pressed',String(view===x))}writePref(view)}
 function render(){urls.forEach(URL.revokeObjectURL);urls=[];gallery.replaceChildren();const q=$('searchInput').value.trim().toLowerCase();const sorted=[...records].sort((a,b)=>a.created-b.created);const visible=sorted.filter(r=>r.name.toLowerCase().includes(q));$('countLabel').textContent=`${records.length} ${records.length===1?'photo':'photos'}`;$('emptyHint').hidden=records.length>0||!!q;
- for(const r of visible){const btn=el('button','card');btn.type='button';btn.setAttribute('aria-label',`Open ${r.name}`);const wrap=el('div','photo-wrap'),img=el('img','photo'),tag=el('span','tag',r.name);const u=URL.createObjectURL(r.blob);urls.push(u);img.src=u;img.alt=r.name;img.loading='lazy';wrap.append(img,tag);const meta=el('div','row-meta');meta.append(el('small',null,'Account name'),el('strong',null,r.name));btn.append(wrap,meta);btn.addEventListener('click',()=>openEditor(r));gallery.append(btn)}
+ for(const r of visible){const btn=el('button','card');btn.type='button';btn.setAttribute('aria-label',`Open ${r.name}`);const wrap=el('div','photo-wrap'),img=el('img','photo');const u=URL.createObjectURL(r.blob);urls.push(u);img.src=u;img.alt='';img.loading='lazy';wrap.append(img);const meta=el('div','row-meta');meta.append(el('strong',null,r.name));btn.append(wrap,meta);btn.addEventListener('click',()=>openViewer(visible,visible.indexOf(r)));gallery.append(btn)}
  const add=el('button','add-card');add.type='button';add.setAttribute('aria-label','Add photo');add.append(el('span','plus','+'),el('strong',null,'Add photo'));add.addEventListener('click',()=>openEditor());gallery.append(add);if(q&&!visible.length){const no=el('p','no-results','No matching account names.');gallery.prepend(no)}
 }
 function showModal(node){lastFocus=document.activeElement;node.hidden=false;document.body.style.overflow='hidden'}function hideModal(node){node.hidden=true;document.body.style.overflow='';lastFocus?.focus?.()}
+const viewer=$('photoViewer'), viewerStage=$('viewerStage'), viewerImage=$('viewerImage'), zoomPhoto=$('zoomPhoto');
+let viewerRecords=[], viewerIndex=0, viewerURL=null, viewerTouch=null;
+function clearViewerImage(){if(viewerURL)URL.revokeObjectURL(viewerURL);viewerURL=null;viewerImage.removeAttribute('src')}
+function zoomViewer(zoomed){viewerStage.classList.toggle('zoomed',zoomed);zoomPhoto.textContent=zoomed?'Fit photo':'Zoom in';zoomPhoto.setAttribute('aria-pressed',String(zoomed));if(zoomed){viewerStage.scrollLeft=(viewerStage.scrollWidth-viewerStage.clientWidth)/2;viewerStage.scrollTop=(viewerStage.scrollHeight-viewerStage.clientHeight)/2}else{viewerStage.scrollLeft=0;viewerStage.scrollTop=0}}
+function renderViewer(){const record=viewerRecords[viewerIndex];if(!record)return;clearViewerImage();viewerURL=URL.createObjectURL(record.blob);viewerImage.src=viewerURL;viewerImage.alt=record.name;$('viewerName').textContent=record.name;$('viewerPosition').textContent=`${viewerIndex+1} / ${viewerRecords.length}`;$('previousPhoto').disabled=viewerIndex===0;$('nextPhoto').disabled=viewerIndex===viewerRecords.length-1;zoomViewer(false)}
+function openViewer(items,index){viewerRecords=items;viewerIndex=index;showModal(viewer);renderViewer();$('closeViewer').focus()}
+function closeViewer(){hideModal(viewer);clearViewerImage();viewerRecords=[];viewerTouch=null}
+function moveViewer(step){const next=viewerIndex+step;if(next<0||next>=viewerRecords.length)return;viewerIndex=next;renderViewer()}
+$('closeViewer').addEventListener('click',closeViewer);
+$('editFromViewer').addEventListener('click',()=>{const record=viewerRecords[viewerIndex];if(record){closeViewer();openEditor(record)}});
+$('previousPhoto').addEventListener('click',()=>moveViewer(-1));
+$('nextPhoto').addEventListener('click',()=>moveViewer(1));
+zoomPhoto.addEventListener('click',()=>zoomViewer(!viewerStage.classList.contains('zoomed')));
+viewerImage.addEventListener('dblclick',()=>zoomViewer(!viewerStage.classList.contains('zoomed')));
+viewerStage.addEventListener('touchstart',e=>{viewerTouch=e.touches.length===1&&!viewerStage.classList.contains('zoomed')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+viewerStage.addEventListener('touchend',e=>{if(!viewerTouch||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-viewerTouch[0],dy=e.changedTouches[0].clientY-viewerTouch[1];viewerTouch=null;if(Math.abs(dx)>55&&Math.abs(dx)>1.5*Math.abs(dy))moveViewer(dx<0?1:-1)},{passive:true});
+viewerStage.addEventListener('touchcancel',()=>{viewerTouch=null},{passive:true});
+document.addEventListener('keydown',e=>{if(viewer.hidden)return;if(e.key==='Escape'){e.preventDefault();closeViewer()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){if(viewerStage.classList.contains('zoomed'))return;e.preventDefault();moveViewer(e.key==='ArrowLeft'?-1:1)}else if(e.key==='Tab'){const buttons=[...viewer.querySelectorAll('button:not(:disabled)')],first=buttons[0],last=buttons.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 function clearPreview(){if(previewURL)URL.revokeObjectURL(previewURL);previewURL=null;preview.removeAttribute('src')}
-function refreshEditor(){clearPreview();if(selected){previewURL=URL.createObjectURL(selected);preview.src=previewURL}preview.hidden=!selected;$('placeholder').hidden=!!selected;const n=nameInput.value.trim();$('previewTag').textContent=n;$('previewTag').hidden=!(selected&&n);$('saveBtn').disabled=!(selected&&n)||busy}
+function refreshEditor(){clearPreview();if(selected){previewURL=URL.createObjectURL(selected);preview.src=previewURL}preview.hidden=!selected;$('placeholder').hidden=!!selected;const n=nameInput.value.trim();$('saveBtn').disabled=!(selected&&n)||busy}
 function openEditor(record=null){editingId=record?.id||null;selected=record?.blob||null;nameInput.value=record?.name||'';form.classList.toggle('detail-sheet',!!record);$('editorTitle').textContent=record?'Photo details':'Add photo';$('saveBtn').textContent=record?'Save changes':'Add to collection';$('deleteBtn').hidden=!record;$('editorError').hidden=true;refreshEditor();showModal(editor)}
 function closeEditor(){if(busy)return;hideModal(editor);clearPreview();selected=null;editingId=null;nameInput.value=''}
 function err(msg){$('editorError').textContent=msg;$('editorError').hidden=false}
@@ -63,12 +121,103 @@ async function pick(file){if(!file)return;if(!file.type.startsWith('image/')&&!/
 form.addEventListener('submit',async e=>{e.preventDefault();if(!selected||!nameInput.value.trim()||busy)return;busy=true;$('saveBtn').disabled=true;try{const old=records.find(r=>r.id===editingId);await saveRecord({id:editingId||makeID(),name:nameInput.value.trim(),blob:selected,created:old?.created||Date.now()});busy=false;closeEditor();pop(db?'Saved on this device':'Saved for this session — export a backup')}catch(e){err('Could not save. Your device may be low on storage.');busy=false;$('saveBtn').disabled=false}});
 $('deleteBtn').addEventListener('click',async()=>{if(busy||!editingId||!confirm('Delete this photo from your collection?'))return;try{await removeRecord(editingId);closeEditor();pop('Photo deleted')}catch{err('Could not delete the photo.')}});
 $('pickBtn').addEventListener('click',()=>$('photoPicker').click());$('cameraBtn').addEventListener('click',()=>$('cameraPicker').click());for(const i of ['photoPicker','cameraPicker'])$(i).addEventListener('change',e=>{pick(e.target.files[0]);e.target.value=''});
-nameInput.addEventListener('input',()=>{const n=nameInput.value.trim();$('previewTag').textContent=n;$('previewTag').hidden=!(selected&&n);$('saveBtn').disabled=!(selected&&n)||busy});$('closeEditor').addEventListener('click',closeEditor);editor.addEventListener('click',e=>{if(e.target===editor)closeEditor()});$('searchInput').addEventListener('input',render);$('gridBtn').addEventListener('click',()=>setView('grid'));$('listBtn').addEventListener('click',()=>setView('list'));
-const distance=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);gallery.addEventListener('touchstart',e=>{if(e.touches.length===2){pinching=true;pinchStart=distance(e.touches)}},{passive:true});gallery.addEventListener('touchmove',e=>{if(pinching&&e.touches.length===2){const d=distance(e.touches);if(Math.abs(d-pinchStart)>45){if(e.cancelable)e.preventDefault();setView(d>pinchStart?'list':'grid');pinching=false}}},{passive:false});gallery.addEventListener('touchend',()=>pinching=false,{passive:true});gallery.addEventListener('touchcancel',()=>pinching=false,{passive:true});
+nameInput.addEventListener('input',()=>{const n=nameInput.value.trim();$('saveBtn').disabled=!(selected&&n)||busy});$('closeEditor').addEventListener('click',closeEditor);editor.addEventListener('click',e=>{if(e.target===editor)closeEditor()});$('searchInput').addEventListener('input',render);$('gridBtn').addEventListener('click',()=>setView('grid'));$('listBtn').addEventListener('click',()=>setView('list'));$('focusBtn').addEventListener('click',()=>setView('focus'));
+const distance=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);gallery.addEventListener('touchstart',e=>{if(e.touches.length===2){pinching=true;pinchStart=distance(e.touches)}},{passive:true});gallery.addEventListener('touchmove',e=>{if(pinching&&e.touches.length===2){const d=distance(e.touches);if(Math.abs(d-pinchStart)>45){if(e.cancelable)e.preventDefault();setView(layouts[Math.max(0,Math.min(layouts.length-1,layouts.indexOf(view)+(d>pinchStart?1:-1)))]);pinching=false}}},{passive:false});gallery.addEventListener('touchend',()=>pinching=false,{passive:true});gallery.addEventListener('touchcancel',()=>pinching=false,{passive:true});
 $('backupBtn').addEventListener('click',()=>showModal(backup));$('closeBackup').addEventListener('click',()=>hideModal(backup));backup.addEventListener('click',e=>{if(e.target===backup)hideModal(backup)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!editor.hidden)closeEditor();else if(!backup.hidden)hideModal(backup)}});
 const blobData=b=>new Promise((res,rej)=>{const reader=new FileReader();reader.onload=()=>res(reader.result);reader.onerror=rej;reader.readAsDataURL(b)});
-$('exportBtn').addEventListener('click',async()=>{try{const items=[];for(const r of records)items.push({id:r.id,name:r.name,created:r.created,photo:await blobData(r.blob)});const file=new Blob([JSON.stringify({format:'png-collection',version:1,items})],{type:'application/json'});const a=document.createElement('a'),u=URL.createObjectURL(file);a.href=u;a.download='png-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);pop('Backup ready')}catch{pop('Backup could not be created')}});
-$('importBtn').addEventListener('click',()=>$('backupPicker').click());$('backupPicker').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const data=JSON.parse(await f.text());if(data.format!=='png-collection'||data.version!==1||!Array.isArray(data.items))throw Error('Invalid backup');const batch=[];for(const item of data.items){if(typeof item.id!=='string'||typeof item.name!=='string'||!item.name.trim()||typeof item.photo!=='string'||!/^data:image\/[\w.+-]+;base64,/.test(item.photo))throw Error('Invalid entry');const [head,encoded]=item.photo.split(',');const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));const blob=new Blob([bytes],{type:head.slice(5,-7)});batch.push({id:item.id,name:item.name.slice(0,100),created:Number(item.created)||Date.now(),blob})}if(!confirm(`Import ${batch.length} photos? Matching records will be updated.`))return;if(db)await transact('readwrite',s=>batch.forEach(r=>s.put(r)));const map=new Map(records.map(r=>[r.id,r]));batch.forEach(r=>map.set(r.id,r));records=[...map.values()];render();hideModal(backup);pop('Backup imported')}catch{pop('Cannot import this backup file.')}});
+let backupFile=null, backupBusy=false;
+const backupStatus=message=>{$('backupStatus').textContent=message};
+function setBackupBusy(value){
+  backupBusy=value;
+  for(const id of ['exportBtn','importBtn','saveBackupBtn'])$(id).disabled=value;
+}
+$('exportBtn').addEventListener('click',async()=>{
+  if(backupBusy)return;
+  setBackupBusy(true);backupFile=null;$('saveBackupBtn').hidden=true;
+  backupStatus('Preparing all photos…');
+  try{
+    const snapshot=db?await allRecords():[...records],items=[];
+    for(const r of snapshot){
+      let blob=r.blob;
+      if(!blob.type.startsWith('image/')){
+        const ext=/\.(heic|heif|jpe?g|png|webp|gif|avif|bmp|tiff?)$/i.exec(blob.name||'')?.[1]?.toLowerCase();
+        if(!ext)throw Error('Unsupported photo format');
+        blob=blob.slice(0,blob.size,`image/${/^jpe?g$/.test(ext)?'jpeg':ext}`);
+      }
+      items.push({id:r.id,name:r.name,created:r.created,photo:await blobData(blob)});
+    }
+    const date=new Date().toISOString().slice(0,10);
+    backupFile=new File([JSON.stringify({format:'png-collection',version:1,items})],`png-collection-${date}.json`,{type:'application/json'});
+    $('saveBackupBtn').hidden=false;
+    backupStatus(`Backup ready: ${items.length} ${items.length===1?'photo':'photos'}. Choose Save backup file.`);
+  }catch{backupStatus('Could not prepare the backup. Your collection has not changed.')}
+  finally{setBackupBusy(false);if(backupFile&&!backup.hidden)$('saveBackupBtn').focus()}
+});
+$('saveBackupBtn').addEventListener('click',async()=>{
+  const file=backupFile;
+  if(backupBusy||!file)return;
+  setBackupBusy(true);
+  try{
+    try{
+      if(navigator.share&&navigator.canShare?.({files:[file]})){
+        await navigator.share({files:[file]});
+        backupStatus('To restore later, open Import backup and choose this file.');
+        return;
+      }
+    }catch(e){if(e.name==='AbortError')return}
+    const a=document.createElement('a'),u=URL.createObjectURL(file);
+    a.href=u;a.download=file.name;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),60000);
+    backupStatus('Download requested. On iPhone, look in Files → Downloads.');
+  }catch{backupStatus('Could not save the file. Try again.')}
+  finally{setBackupBusy(false)}
+});
+function readBackup(data){
+  if(data?.format!=='png-collection'||data.version!==1||!Array.isArray(data.items))throw Error('Invalid backup');
+  const ids=new Set();
+  return data.items.map(item=>{
+    if(!item||typeof item.id!=='string'||!item.id.trim()||ids.has(item.id)||typeof item.name!=='string'||!item.name.trim()||typeof item.photo!=='string')throw Error('Invalid entry');
+    const match=/^data:(image\/[\w.+-]+);base64,([\s\S]+)$/.exec(item.photo);
+    if(!match)throw Error('Invalid photo');
+    const raw=atob(match[2]);
+    if(!raw.length)throw Error('Empty photo');
+    ids.add(item.id);
+    const bytes=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+    const created=Number(item.created);
+    return {id:item.id,name:item.name.slice(0,100),created:created>0&&Number.isFinite(created)?created:Date.now(),blob:new Blob([bytes],{type:match[1]})};
+  });
+}
+$('importBtn').addEventListener('click',()=>{if(!backupBusy)$('backupPicker').click()});
+$('backupPicker').addEventListener('change',async e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(!file||backupBusy)return;
+  setBackupBusy(true);backupStatus('Reading backup…');
+  try{
+    const batch=readBackup(JSON.parse(await file.text()));
+    if(!batch.length){backupStatus('This backup contains no photos.');return}
+    if(!confirm(`Import ${batch.length} ${batch.length===1?'photo':'photos'}? Existing photos will not be overwritten.`)){backupStatus('Import cancelled.');return}
+    let added=0;
+    if(db){
+      await transact('readwrite',store=>{
+        for(const r of batch){
+          const check=store.getKey(r.id);
+          check.onsuccess=()=>{
+            if(check.result===undefined){const add=store.add(r);add.onsuccess=()=>added++}
+          };
+        }
+      });
+      records=await allRecords();
+    }else{
+      const ids=new Set(records.map(r=>r.id));
+      for(const r of batch)if(!ids.has(r.id)){records.push(r);added++}
+    }
+    backupFile=null;$('saveBackupBtn').hidden=true;render();
+    backupStatus(`${added} imported, ${batch.length-added} already in collection.${db?'':' Session only: export a backup before closing.'}`);
+    pop(added?'Backup imported':'No new photos to import');
+  }catch{backupStatus('Could not import this backup. Check the file and available storage.')}
+  finally{setBackupBusy(false)}
+});
 async function init(){setView(readPref());render();try{db=await openDB();records=await allRecords();render();status('On this device');if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});}catch{db=null;status('Session only',true);pop('Local storage unavailable. Export a backup before closing.')}if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){try{await navigator.serviceWorker.register('./sw.js')}catch{status('Local data',true)}}}
 init();
 })();
